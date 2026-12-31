@@ -25,11 +25,26 @@ jobs:
       - name: Generate aboutLibraries.json
         run: ./gradlew exportLibraryDefinitions
 
-      - name: Build Playback Debug APK
-        run: ./gradlew androidApp:assembleDebug
+      - name: Build Optimized Playback Release APK
+        run: ./gradlew androidApp:assembleRelease
+
+      - name: Sign Release APK
+        run: |
+          BUILD_TOOL_VERSION=$(ls /usr/local/lib/android/sdk/build-tools/ | tail -n 1)
+          APKSIGNER="/usr/local/lib/android/sdk/build-tools/$BUILD_TOOL_VERSION/apksigner"
+          ZIPALIGN="/usr/local/lib/android/sdk/build-tools/$BUILD_TOOL_VERSION/zipalign"
+          keytool -genkeypair -v -keystore /tmp/playback.jks \
+            -storepass playback123 -keypass playback123 -alias playback \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Playback, O=Playback, C=IN"
+          IN_APK=$(ls androidApp/build/outputs/apk/release/*arm64-v8a*.apk | head -n 1)
+          "$ZIPALIGN" -f -p 4 "$IN_APK" /tmp/playback-aligned.apk
+          "$APKSIGNER" sign --ks /tmp/playback.jks --ks-pass pass:playback123 \
+            --key-pass pass:playback123 --ks-key-alias playback \
+            --out /tmp/Playback-arm64-v8a.apk /tmp/playback-aligned.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: playback-foss-apk
-          path: androidApp/build/outputs/apk/debug/*arm64-v8a*.apk
+          name: playback-foss-release-apk
+          path: /tmp/Playback-arm64-v8a.apk
