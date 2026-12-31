@@ -19,7 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.maxrave.simpmusic.ui.theme.type
+import com.maxrave.simpmusic.ui.theme.typo
 
 /** Kept so existing Settings references remain intact. */
 object HelpLinks {
@@ -36,12 +36,12 @@ private fun GiftFeatureItem(
     Column(modifier = Modifier.padding(vertical = 5.dp)) {
         Text(
             text = title,
-            style = type().bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+            style = typo().bodyMedium.copy(fontWeight = FontWeight.SemiBold),
             color = MaterialTheme.colorScheme.onSurface,
         )
         Text(
             text = description,
-            style = type().bodySmall,
+            style = typo().bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
@@ -73,7 +73,7 @@ fun HelpFeedbackSheet(onDismiss: () -> Unit) {
 
                 Text(
                     text = "A Little Gift, Just For You",
-                    style = type().titleLarge.copy(fontWeight = FontWeight.Bold),
+                    style = typo().titleLarge.copy(fontWeight = FontWeight.Bold),
                     color = MaterialTheme.colorScheme.onSurface,
                 )
 
@@ -81,7 +81,7 @@ fun HelpFeedbackSheet(onDismiss: () -> Unit) {
 
                 Text(
                     text = "Hey Jasna!\n\nSo, here's something I wanted to give you.",
-                    style = type().bodyMedium,
+                    style = typo().bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
 
@@ -89,7 +89,7 @@ fun HelpFeedbackSheet(onDismiss: () -> Unit) {
 
                 Text(
                     text = "INTRODUCING PLAYBACK",
-                    style = type().titleMedium.copy(fontWeight = FontWeight.Bold),
+                    style = typo().titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = MaterialTheme.colorScheme.primary,
                 )
                 Spacer(modifier = Modifier.height(4.dp))
@@ -97,7 +97,7 @@ fun HelpFeedbackSheet(onDismiss: () -> Unit) {
                     text = "Your own personal music streaming app.\n\n" +
                         "Yes, I built this especially for you!\n\n" +
                         "The idea is simple: your favourite music, whenever you want, without unnecessary interruptions.",
-                    style = type().bodyMedium,
+                    style = typo().bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
 
@@ -105,13 +105,13 @@ fun HelpFeedbackSheet(onDismiss: () -> Unit) {
 
                 Text(
                     text = "What can you do with Playback?",
-                    style = type().titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                    style = typo().titleMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     text = "Playback isn't just another music player. It's your own little music world, packed with features you'd normally expect from premium streaming apps.",
-                    style = type().bodySmall,
+                    style = typo().bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
 
@@ -162,7 +162,7 @@ fun HelpFeedbackSheet(onDismiss: () -> Unit) {
 
                 Text(
                     text = "Basically, almost everything you'd expect from premium music streaming apps like Spotify, Apple Music or YouTube Music, packed into one little app made just for you.",
-                    style = type().bodySmall,
+                    style = typo().bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
 
@@ -172,7 +172,7 @@ fun HelpFeedbackSheet(onDismiss: () -> Unit) {
 
                 Text(
                     text = "A Little Note From MJ",
-                    style = type().titleMedium.copy(fontWeight = FontWeight.Bold),
+                    style = typo().titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = MaterialTheme.colorScheme.primary,
                 )
 
@@ -185,7 +185,7 @@ fun HelpFeedbackSheet(onDismiss: () -> Unit) {
                         "But I hope you like it and enjoy using it as much as I enjoyed building it.\n\n" +
                         "And thank you for supporting me, guiding me and putting up with all my stupid little ideas and projects.\n\n" +
                         "Keep being yourself. Keep exploring, keep travelling, keep laughing and never stop doing the things that make you happy.",
-                    style = type().bodyMedium,
+                    style = typo().bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
 
@@ -193,7 +193,7 @@ fun HelpFeedbackSheet(onDismiss: () -> Unit) {
 
                 Text(
                     text = "ONE LIFE. LIVE IT YOUR WAY.",
-                    style = type().bodyMedium.copy(fontWeight = FontWeight.Bold),
+                    style = typo().bodyMedium.copy(fontWeight = FontWeight.Bold),
                     color = MaterialTheme.colorScheme.onSurface,
                 )
 
@@ -201,7 +201,7 @@ fun HelpFeedbackSheet(onDismiss: () -> Unit) {
 
                 Text(
                     text = "With love,\nMJ",
-                    style = type().bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                    style = typo().bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = MaterialTheme.colorScheme.primary,
                 )
 
