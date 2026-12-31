@@ -818,7 +818,7 @@ fun HomeItemContentPlaylist(
                         }
 
                         is ChartItem -> {
-                            stringResource(Res.string.app_name)
+                            "Playback"
                         }
 
                         is PlaylistsResult -> {
